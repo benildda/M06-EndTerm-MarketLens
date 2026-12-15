@@ -1,14 +1,16 @@
 "use client";
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import type { Producto } from "./tipos";
 
 
 export default function Catalogo(props: { productos: Producto[] }) {
     const [productos, setProductos] = useState(props.productos);
     const [categoria, setCategoria] = useState("");
-    const productosFiltrados = productos.filter((producto) => {
-        return producto.category === categoria || categoria === "";
-    });
+    const productosFiltrados = useMemo(() => {
+        return productos.filter((producto) => {
+            return producto.category === categoria || categoria === "";
+        });
+    }, [productos, categoria]);
     return (
 
         <section>
