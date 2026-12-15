@@ -21,8 +21,8 @@ export default function Catalogo(props: { productos: Producto[] }) {
             <select
                 id="categoria"
                 value={categoria}
-                onChange={(evento) => setCategoria(evento.target.value)}
-            >
+                onChange={(evento) => setCategoria(evento.target.value)}>
+
                 <option value="">Todas las categorías</option>
                 <option value="beauty">Belleza</option>
                 <option value="fragrances">Perfumería</option>
