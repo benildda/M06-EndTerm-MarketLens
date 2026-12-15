@@ -1,4 +1,4 @@
-import { Producto } from "./tipos";
+import type { Producto } from "./tipos";
 import Catalogo from "./Catalogo";
 
 
@@ -25,7 +25,7 @@ export default async function Home() {
     <main>
       <h1>MarketLens</h1>
       <p>Catálogo de productos</p>
-      <Catalogo />
+      <Catalogo productos={productos} />
     </main>
   );
 }
