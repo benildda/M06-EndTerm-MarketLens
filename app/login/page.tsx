@@ -10,6 +10,8 @@ export default function Login() {
     const [error, setError] = useState("");
 
     async function iniciarSesion() {
+        setCargando(true);
+        setError("");
         try {
             const urlApi = "https://dummyjson.com/auth/login";
 
@@ -33,7 +35,10 @@ export default function Login() {
             console.log(datos.username);
 
         } catch (errorConsulta) {
+            setError("Error al iniciar sesión");
             console.error(errorConsulta);
+        } finally {
+            setCargando(false);
         }
     }
 
@@ -42,7 +47,8 @@ export default function Login() {
             <h1>Iniciar sesión</h1>
             <form onSubmit={(evento) => {
                 evento.preventDefault();
-                console.log(usuario);
+                iniciarSesion();
+
             }}>
                 <label htmlFor="usuario">Usuario:</label>
                 <input
@@ -62,8 +68,14 @@ export default function Login() {
                     required
                 />
 
-                <button type="submit">Iniciar sesión</button>
+                <button type="submit" disabled={cargando}>
+                    Iniciar sesión
+                </button>
             </form>
+
+            {cargando && <p>Iniciando sesión...</p>}
+            {error !== "" && <p>{error}</p>}
+
         </main>
     );
 }
