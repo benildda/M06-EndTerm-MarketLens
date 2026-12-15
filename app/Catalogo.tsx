@@ -1,7 +1,7 @@
 "use client";
 import { useState, useMemo, useEffect } from "react";
 import type { Producto } from "./tipos";
-
+import Link from "next/link";
 
 
 export default function Catalogo(props: { productos: Producto[] }) {
@@ -113,6 +113,7 @@ export default function Catalogo(props: { productos: Producto[] }) {
                     <p>Categoría: {producto.category}</p>
                     <p>Valoración: {producto.rating}</p>
                     <p>Existencias: {producto.stock}</p>
+                    <Link href={`/products/${producto.id}`}>Ver detalles</Link>
                 </article>
             ))}
         </section>
