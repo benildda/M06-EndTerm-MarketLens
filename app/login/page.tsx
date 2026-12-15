@@ -2,6 +2,7 @@
 
 import { useState, useContext } from "react";
 import { AuthContext } from "../AuthContext";
+import { useRouter } from "next/navigation";
 
 export default function Login() {
 
@@ -11,6 +12,7 @@ export default function Login() {
     const [error, setError] = useState("");
 
     const contexto = useContext(AuthContext);
+    const router = useRouter();
 
     async function iniciarSesion() {
         setCargando(true);
@@ -41,6 +43,7 @@ export default function Login() {
                     user: datos,
                     token: datos.accessToken
                 });
+                router.push("/");
             }
 
         } catch (errorConsulta) {
