@@ -1,4 +1,5 @@
 import { Producto } from "./tipos";
+import Catalogo from "./Catalogo";
 
 
 export default async function Home() {
@@ -24,10 +25,7 @@ export default async function Home() {
     <main>
       <h1>MarketLens</h1>
       <p>Catálogo de productos</p>
-
-      <section>
-        <h2>Productos disponibles</h2>
-      </section>
+      <Catalogo />
     </main>
   );
 }
