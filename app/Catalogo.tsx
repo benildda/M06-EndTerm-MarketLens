@@ -4,18 +4,35 @@ import type { Producto } from "./tipos";
 
 
 export default function Catalogo(props: { productos: Producto[] }) {
+
     const [productos, setProductos] = useState(props.productos);
     const [categoria, setCategoria] = useState("");
+    const [busqueda, setBusqueda] = useState("");
+
+
     const productosFiltrados = useMemo(() => {
         return productos.filter((producto) => {
-            return producto.category === categoria || categoria === "";
+            const coincideCategoria = producto.category === categoria || categoria === "";
+
+            const coincideBusqueda = producto.title.toLowerCase().includes(busqueda.toLowerCase());
+
+            return coincideCategoria && coincideBusqueda;
         });
-    }, [productos, categoria]);
+    }, [productos, categoria, busqueda]);
     return (
 
         <section>
             <h2>Productos disponibles</h2>
             <label htmlFor="categoria">Categoría:</label>
+            <label htmlFor="busqueda">Buscar producto:</label>
+
+            <input
+                id="busqueda"
+                type="search"
+                value={busqueda}
+                onChange={(evento) => setBusqueda(evento.target.value)}
+                placeholder="Nombre del producto"
+            />
 
 
             <select
@@ -29,12 +46,12 @@ export default function Catalogo(props: { productos: Producto[] }) {
                 <option value="furniture">Muebles</option>
                 <option value="groceries">Alimentación</option>
             </select>
-            <p>Productos recibidos: {productos.length}</p>
-            {productos.map((producto) => (
+            <p>Productos disponibles: {productosFiltrados.length}</p>
+            {productosFiltrados.map((producto) => (
                 <article key={producto.id}>
                     <h3>{producto.title}</h3>
                     <p>Precio: {producto.price} $</p>
-                    <p>Categoría seleccionada: {categoria}</p>
+                    <p>Categoría: {producto.category}</p>
                     <p>Valoración: {producto.rating}</p>
                     <p>Existencias: {producto.stock}</p>
                 </article>
