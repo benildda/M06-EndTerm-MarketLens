@@ -8,6 +8,8 @@ export default function Catalogo(props: { productos: Producto[] }) {
     const [productos, setProductos] = useState(props.productos);
     const [categoria, setCategoria] = useState("");
     const [busqueda, setBusqueda] = useState("");
+    const [precioMinimo, setPrecioMinimo] = useState("");
+    const [precioMaximo, setPrecioMaximo] = useState("");
 
 
     const productosFiltrados = useMemo(() => {
@@ -16,9 +18,13 @@ export default function Catalogo(props: { productos: Producto[] }) {
 
             const coincideBusqueda = producto.title.toLowerCase().includes(busqueda.toLowerCase());
 
-            return coincideCategoria && coincideBusqueda;
+            const coincidePrecioMinimo = producto.price >= parseFloat(precioMinimo) || precioMinimo === "";
+
+            const coincidePrecioMaximo = producto.price <= parseFloat(precioMaximo) || precioMaximo === "";
+
+            return coincideCategoria && coincideBusqueda && coincidePrecioMinimo && coincidePrecioMaximo;
         });
-    }, [productos, categoria, busqueda]);
+    }, [productos, categoria, busqueda, precioMinimo, precioMaximo]);
     return (
 
         <section>
@@ -46,6 +52,26 @@ export default function Catalogo(props: { productos: Producto[] }) {
                 <option value="furniture">Muebles</option>
                 <option value="groceries">Alimentación</option>
             </select>
+
+            <label htmlFor="precioMinimo">Precio mínimo:</label>
+            <input
+                id="precioMinimo"
+                type="number"
+                min="0"
+                value={precioMinimo}
+                onChange={(evento) => setPrecioMinimo(evento.target.value)}
+            />
+
+            <label htmlFor="precioMaximo">Precio máximo:</label>
+            <input
+                id="precioMaximo"
+                type="number"
+                min="0"
+                value={precioMaximo}
+                onChange={(evento) => setPrecioMaximo(evento.target.value)}
+            />
+
+
             <p>Productos disponibles: {productosFiltrados.length}</p>
             {productosFiltrados.map((producto) => (
                 <article key={producto.id}>
