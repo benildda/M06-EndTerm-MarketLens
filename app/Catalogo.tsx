@@ -6,11 +6,15 @@ import type { Producto } from "./tipos";
 export default function Catalogo(props: { productos: Producto[] }) {
     const [productos, setProductos] = useState(props.productos);
     const [categoria, setCategoria] = useState("");
+    const productosFiltrados = productos.filter((producto) => {
+        return producto.category === categoria || categoria === "";
+    });
     return (
 
         <section>
             <h2>Productos disponibles</h2>
             <label htmlFor="categoria">Categoría:</label>
+
 
             <select
                 id="categoria"
