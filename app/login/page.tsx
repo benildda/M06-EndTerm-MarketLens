@@ -9,6 +9,34 @@ export default function Login() {
     const [cargando, setCargando] = useState(false);
     const [error, setError] = useState("");
 
+    async function iniciarSesion() {
+        try {
+            const urlApi = "https://dummyjson.com/auth/login";
+
+            const respuesta = await fetch(urlApi, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    username: usuario,
+                    password: contrasena
+                })
+            });
+
+            if (respuesta.ok === false) {
+                throw new Error("Usuario o contraseña incorrectos");
+            }
+
+            const datos = await respuesta.json();
+
+            console.log(datos.username);
+
+        } catch (errorConsulta) {
+            console.error(errorConsulta);
+        }
+    }
+
     return (
         <main>
             <h1>Iniciar sesión</h1>
