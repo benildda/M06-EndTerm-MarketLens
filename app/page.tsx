@@ -1,14 +1,25 @@
+import { Producto } from "./tipos";
+
+
 export default async function Home() {
   const urlApi = "https://dummyjson.com/products?limit=30";
 
-  const respuesta = await fetch(urlApi);
-  if(respuesta.ok === false) {
+  const respuesta = await fetch(urlApi, {
+    next: {
+      revalidate: 60
+    }
+  });
+
+  if (respuesta.ok === false) {
     throw new Error("Error en la consulta a la API");
   }
 
   const datos = await respuesta.json();
 
-  console.log(datos);
+  const productos: Producto[] = datos.products;
+  console.log(productos.length);
+
+  console.log(productos);
   return (
     <main>
       <h1>MarketLens</h1>

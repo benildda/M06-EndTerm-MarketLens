@@ -1,0 +1,10 @@
+export type Producto = {
+    id: number;
+    title: string;
+    category: string;
+    price: number;
+    rating: number;
+    stock: number;
+    description: string;
+    thumbnail: string;
+};
