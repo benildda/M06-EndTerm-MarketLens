@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useContext } from "react";
+import { AuthContext } from "../AuthContext";
 
 export default function Login() {
 
@@ -8,6 +9,8 @@ export default function Login() {
     const [contrasena, setContrasena] = useState("");
     const [cargando, setCargando] = useState(false);
     const [error, setError] = useState("");
+
+    const contexto = useContext(AuthContext);
 
     async function iniciarSesion() {
         setCargando(true);
@@ -32,7 +35,13 @@ export default function Login() {
 
             const datos = await respuesta.json();
 
-            console.log(datos.username);
+            if (contexto !== null) {
+                contexto.dispatch({
+                    type: "LOGIN_OK",
+                    user: datos,
+                    token: datos.accessToken
+                });
+            }
 
         } catch (errorConsulta) {
             setError("Error al iniciar sesión");
@@ -75,6 +84,9 @@ export default function Login() {
 
             {cargando && <p>Iniciando sesión...</p>}
             {error !== "" && <p>{error}</p>}
+            {contexto?.estado.isAuthenticated && (
+                <p>Bienvenida, {contexto.estado.usuario?.firstName}</p>
+            )}
 
         </main>
     );
