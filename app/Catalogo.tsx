@@ -1,6 +1,7 @@
 "use client";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import type { Producto } from "./tipos";
+
 
 
 export default function Catalogo(props: { productos: Producto[] }) {
@@ -10,7 +11,39 @@ export default function Catalogo(props: { productos: Producto[] }) {
     const [busqueda, setBusqueda] = useState("");
     const [precioMinimo, setPrecioMinimo] = useState("");
     const [precioMaximo, setPrecioMaximo] = useState("");
+    const [cargando, setCargando] = useState(false);
+    const [error, setError] = useState("");
 
+    useEffect(() => {
+
+        async function consultarProductos() {
+
+            setCargando(true);
+            setError("");
+
+            try {
+                const urlApi = "https://dummyjson.com/products?limit=30";
+                const respuesta = await fetch(urlApi);
+
+                if (respuesta.ok === false) {
+                    throw new Error("Error en la consulta a la API");
+                }
+
+                const datos = await respuesta.json();
+
+                setProductos(datos.products);
+
+            } catch (errorConsulta) {
+                setError("Error al consultar los productos");
+                console.error(errorConsulta);
+            } finally {
+                setCargando(false);
+            }
+        }
+
+        consultarProductos();
+
+    }, [categoria, busqueda, precioMinimo, precioMaximo]);
 
     const productosFiltrados = useMemo(() => {
         return productos.filter((producto) => {
