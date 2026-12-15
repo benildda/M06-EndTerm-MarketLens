@@ -1,18 +1,34 @@
 "use client";
+import { useState } from "react";
 import type { Producto } from "./tipos";
 
 
 export default function Catalogo(props: { productos: Producto[] }) {
-    const productos = props.productos;
+    const [productos, setProductos] = useState(props.productos);
+    const [categoria, setCategoria] = useState("");
     return (
+
         <section>
             <h2>Productos disponibles</h2>
+            <label htmlFor="categoria">Categoría:</label>
+
+            <select
+                id="categoria"
+                value={categoria}
+                onChange={(evento) => setCategoria(evento.target.value)}
+            >
+                <option value="">Todas las categorías</option>
+                <option value="beauty">Belleza</option>
+                <option value="fragrances">Perfumería</option>
+                <option value="furniture">Muebles</option>
+                <option value="groceries">Alimentación</option>
+            </select>
             <p>Productos recibidos: {productos.length}</p>
             {productos.map((producto) => (
                 <article key={producto.id}>
                     <h3>{producto.title}</h3>
                     <p>Precio: {producto.price} $</p>
-                    <p>Categoría: {producto.category}</p>
+                    <p>Categoría seleccionada: {categoria}</p>
                     <p>Valoración: {producto.rating}</p>
                     <p>Existencias: {producto.stock}</p>
                 </article>
