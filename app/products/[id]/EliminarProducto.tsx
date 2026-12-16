@@ -30,7 +30,7 @@ export default function EliminarProducto(props: {
         setError("");
 
         try {
-            const urlApi = "https://dummyjson.com/products/" + props.id;
+            const urlApi = process.env.NEXT_PUBLIC_API_URL + "/products/" + props.id;
 
             const respuesta = await fetch(urlApi, {
                 method: "DELETE",

@@ -18,7 +18,7 @@ export default function Login() {
         setCargando(true);
         setError("");
         try {
-            const urlApi = "https://dummyjson.com/auth/login";
+            const urlApi = 	process.env.NEXT_PUBLIC_API_URL + "/auth/login";
 
             const respuesta = await fetch(urlApi, {
                 method: "POST",

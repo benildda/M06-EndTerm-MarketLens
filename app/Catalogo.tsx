@@ -3,6 +3,7 @@ import { useState, useMemo, useEffect, useContext } from "react";
 import type { Producto } from "./tipos";
 import Link from "next/link";
 import { AuthContext } from "./AuthContext";
+import TarjetaProducto from "./TarjetaProducto";
 
 
 export default function Catalogo(props: { productos: Producto[] }) {
@@ -26,7 +27,7 @@ export default function Catalogo(props: { productos: Producto[] }) {
             setError("");
 
             try {
-                const urlApi = "https://dummyjson.com/products?limit=30";
+                const urlApi = process.env.NEXT_PUBLIC_API_URL + "/products?limit=30";
                 const respuesta = await fetch(urlApi);
 
                 if (respuesta.ok === false) {
@@ -135,14 +136,10 @@ export default function Catalogo(props: { productos: Producto[] }) {
             <p>Productos disponibles: {productosFiltrados.length}</p>
             <div className="lista-productos">
                 {productosFiltrados.map((producto) => (
-                    <article key={producto.id}>
-                        <h3>{producto.title}</h3>
-                        <p>Precio: {producto.price} $</p>
-                        <p>Categoría: {producto.category}</p>
-                        <p>Valoración: {producto.rating}</p>
-                        <p>Existencias: {producto.stock}</p>
-                        <Link href={`/products/${producto.id}`}>Ver detalles</Link>
-                    </article>
+                    <TarjetaProducto
+                        key={producto.id}
+                        producto={producto}
+                    />
                 ))}
             </div>
         </section>

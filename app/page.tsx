@@ -3,7 +3,7 @@ import Catalogo from "./Catalogo";
 
 
 export default async function Home() {
-  const urlApi = "https://dummyjson.com/products?limit=30";
+  const urlApi = process.env.NEXT_PUBLIC_API_URL + "/products?limit=30";
 
   const respuesta = await fetch(urlApi, {
     next: {
@@ -18,7 +18,7 @@ export default async function Home() {
   const datos = await respuesta.json();
 
   const productos: Producto[] = datos.products;
-  
+
   return (
     <main>
       <h1>MarketLens</h1>

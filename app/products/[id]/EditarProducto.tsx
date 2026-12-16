@@ -29,7 +29,7 @@ export default function EditarProducto(props: {
         setMensaje("");
 
         try {
-            const urlApi = "https://dummyjson.com/products/" + props.producto.id;
+            const urlApi = process.env.NEXT_PUBLIC_API_URL + "/products/" + props.producto.id;
 
             const respuesta = await fetch(urlApi, {
                 method: "PUT",

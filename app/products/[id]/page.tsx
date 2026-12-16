@@ -8,7 +8,7 @@ export default async function DetalleProducto(props: {
     const parametros = await props.params;
     const id = parametros.id;
 
-    const urlApi = "https://dummyjson.com/products/" + id;
+    const urlApi = process.env.NEXT_PUBLIC_API_URL + "/products/" + id;
 
     const respuesta = await fetch(urlApi);
 
