@@ -47,3 +47,94 @@ a {
     color-scheme: dark;
   }
 }
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1rem 2rem;
+    background-color: var(--color-principal);
+    color: white;
+}
+
+header h2 {
+    margin: 0;
+}
+button {
+    background-color: var(--color-principal);
+    color: white;
+    padding: 0.75rem 1rem;
+    border: none;
+    border-radius: 0.4rem;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #193550;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+header button {
+    background-color: white;
+    color: var(--color-principal);
+}
+
+header button:hover {
+    background-color: #e1e8ef;
+}
+
+a {
+    color: var(--color-principal);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+input,
+select {
+    padding: 0.75rem;
+    border: 1px solid var(--color-borde);
+    border-radius: 0.4rem;
+    font-size: 1rem;
+    max-width: 100%;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 400px;
+    padding: 1.5rem;
+    background-color: var(--color-panel);
+    border-radius: 0.5rem;
+}
+
+label {
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    main {
+        padding: 1rem;
+    }
+
+    .filtros {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .lista-productos {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        padding: 1rem;
+    }
+}

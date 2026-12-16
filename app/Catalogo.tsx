@@ -81,64 +81,70 @@ export default function Catalogo(props: { productos: Producto[] }) {
     }, [productos, categoria, busqueda, precioMinimo, precioMaximo, productosModificados, productosEliminados]);
     return (
 
-        <section>
+        <section className="catalogo">
             <h2>Productos disponibles</h2>
-            <label htmlFor="categoria">Categoría:</label>
-            <label htmlFor="busqueda">Buscar producto:</label>
 
-            <input
-                id="busqueda"
-                type="search"
-                value={busqueda}
-                onChange={(evento) => setBusqueda(evento.target.value)}
-                placeholder="Nombre del producto"
-            />
+            <div className="filtros">
+                <label htmlFor="categoria">Categoría:</label>
+                <label htmlFor="busqueda">Buscar producto:</label>
 
 
-            <select
-                id="categoria"
-                value={categoria}
-                onChange={(evento) => setCategoria(evento.target.value)}>
+                <input
+                    id="busqueda"
+                    type="search"
+                    value={busqueda}
+                    onChange={(evento) => setBusqueda(evento.target.value)}
+                    placeholder="Nombre del producto"
+                />
 
-                <option value="">Todas las categorías</option>
-                <option value="beauty">Belleza</option>
-                <option value="fragrances">Perfumería</option>
-                <option value="furniture">Muebles</option>
-                <option value="groceries">Alimentación</option>
-            </select>
 
-            <label htmlFor="precioMinimo">Precio mínimo:</label>
-            <input
-                id="precioMinimo"
-                type="number"
-                min="0"
-                value={precioMinimo}
-                onChange={(evento) => setPrecioMinimo(evento.target.value)}
-            />
+                <select
+                    id="categoria"
+                    value={categoria}
+                    onChange={(evento) => setCategoria(evento.target.value)}>
 
-            <label htmlFor="precioMaximo">Precio máximo:</label>
-            <input
-                id="precioMaximo"
-                type="number"
-                min="0"
-                value={precioMaximo}
-                onChange={(evento) => setPrecioMaximo(evento.target.value)}
-            />
+                    <option value="">Todas las categorías</option>
+                    <option value="beauty">Belleza</option>
+                    <option value="fragrances">Perfumería</option>
+                    <option value="furniture">Muebles</option>
+                    <option value="groceries">Alimentación</option>
+                </select>
+
+                <label htmlFor="precioMinimo">Precio mínimo:</label>
+                <input
+                    id="precioMinimo"
+                    type="number"
+                    min="0"
+                    value={precioMinimo}
+                    onChange={(evento) => setPrecioMinimo(evento.target.value)}
+                />
+
+                <label htmlFor="precioMaximo">Precio máximo:</label>
+                <input
+                    id="precioMaximo"
+                    type="number"
+                    min="0"
+                    value={precioMaximo}
+                    onChange={(evento) => setPrecioMaximo(evento.target.value)}
+                />
+            </div>
             {cargando && <p>Cargando productos...</p>}
             {error !== "" && <p>{error}</p>}
 
 
             <p>Productos disponibles: {productosFiltrados.length}</p>
-            {productosFiltrados.map((producto) => (
-                <article key={producto.id}>
-                    <h3>{producto.title}</h3>
-                    <p>Precio: {producto.price} $</p>
-                    <p>Categoría: {producto.category}</p>
-                    <p>Valoración: {producto.rating}</p>
-                    <p>Existencias: {producto.stock}</p>
-                    <Link href={`/products/${producto.id}`}>Ver detalles</Link>
-                </article>
-            ))}
+            <div className="lista-productos">
+                {productosFiltrados.map((producto) => (
+                    <article key={producto.id}>
+                        <h3>{producto.title}</h3>
+                        <p>Precio: {producto.price} $</p>
+                        <p>Categoría: {producto.category}</p>
+                        <p>Valoración: {producto.rating}</p>
+                        <p>Existencias: {producto.stock}</p>
+                        <Link href={`/products/${producto.id}`}>Ver detalles</Link>
+                    </article>
+                ))}
+            </div>
         </section>
     );
 }
