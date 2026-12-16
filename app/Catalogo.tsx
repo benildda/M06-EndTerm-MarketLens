@@ -7,6 +7,7 @@ import TarjetaProducto from "./TarjetaProducto";
 
 export default function Catalogo(props: { productos: Producto[] }) {
 
+    // estados del catálogo, filtros y mensajes de la consulta
     const [productos, setProductos] = useState(props.productos);
     const [categoria, setCategoria] = useState("");
     const [busqueda, setBusqueda] = useState("");
@@ -14,14 +15,17 @@ export default function Catalogo(props: { productos: Producto[] }) {
     const [precioMaximo, setPrecioMaximo] = useState("");
     const [cargando, setCargando] = useState(false);
     const [error, setError] = useState("");
+    // consultamos los cambios de productos guardados en el contexto global
     const contexto = useContext(AuthContext);
     const productosModificados = contexto?.productosModificados;
     const productosEliminados = contexto?.productosEliminados;
 
+    // volvemos a consultar los productos al montar el componente o cambiar los filtros
     useEffect(() => {
 
         async function consultarProductos() {
 
+            // activamos el mensaje de carga y limpiamos los errores anteriores
             setCargando(true);
             setError("");
 
@@ -35,11 +39,13 @@ export default function Catalogo(props: { productos: Producto[] }) {
 
                 const datos = await respuesta.json();
 
+                // actualizamos el estado con los productos recibidos de la api
                 setProductos(datos.products);
 
             } catch (errorConsulta) {
                 setError("Error al consultar los productos");
                 console.error(errorConsulta);
+            // terminamos la carga tanto si la consulta funciona como si falla
             } finally {
                 setCargando(false);
             }
@@ -49,8 +55,10 @@ export default function Catalogo(props: { productos: Producto[] }) {
 
     }, [categoria, busqueda, precioMinimo, precioMaximo]);
 
+    // useMemo recalcula el resultado cuando cambia alguna de sus dependencias
     const productosFiltrados = useMemo(() => {
 
+        // sustituimos los productos originales por sus versiones modificadas en memoria
         const productosActualizados = productos.map((producto) => {
 
             const productoModificado = productosModificados?.find(
@@ -64,18 +72,22 @@ export default function Catalogo(props: { productos: Producto[] }) {
             return producto;
         });
 
+        // aplicamos los filtros sobre los productos actualizados
         return productosActualizados.filter((producto) => {
 
             const eliminado = productosEliminados?.includes(producto.id);
 
             const coincideCategoria = producto.category === categoria || categoria === "";
 
+            // comparamos el título sin distinguir mayúsculas de minúsculas
             const coincideBusqueda = producto.title.toLowerCase().includes(busqueda.toLowerCase());
 
+            // si el campo de precio está vacío no aplicamos ese límite
             const coincidePrecioMinimo = producto.price >= parseFloat(precioMinimo) || precioMinimo === "";
 
             const coincidePrecioMaximo = producto.price <= parseFloat(precioMaximo) || precioMaximo === "";
 
+            // mostramos únicamente productos que cumplen todos los filtros y no están eliminados
             return coincideCategoria && coincideBusqueda && coincidePrecioMinimo && coincidePrecioMaximo && eliminado !== true;
         });
     }, [productos, categoria, busqueda, precioMinimo, precioMaximo, productosModificados, productosEliminados]);

@@ -11,12 +11,15 @@ export default function DetalleProductoCliente(props: {
     producto: Producto
 }) {
 
+    // accedemos a los productos modificados guardados en el contexto
     const contexto = useContext(AuthContext);
 
+    // buscamos si existe una versión modificada del producto
     const productoModificado = contexto?.productosModificados.find(
         (elemento) => elemento.id === props.producto.id
     );
 
+    // inicializamos el estado con la versión modificada si existe; si no, usamos las props
     const [producto, setProducto] = useState(
         productoModificado !== undefined
             ? productoModificado

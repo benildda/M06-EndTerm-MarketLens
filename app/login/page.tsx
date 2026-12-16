@@ -6,14 +6,17 @@ import { useRouter } from "next/navigation";
 
 export default function Login() {
 
+    // estados que almacenan los campos del formulario, la carga y los errores
     const [usuario, setUsuario] = useState("");
     const [contrasena, setContrasena] = useState("");
     const [cargando, setCargando] = useState(false);
     const [error, setError] = useState("");
 
+    // accedemos al contexto global y al sistema de navegación
     const contexto = useContext(AuthContext);
     const router = useRouter();
 
+    // enviamos las credenciales a la api mediante una petición post
     async function iniciarSesion() {
         setCargando(true);
         setError("");
@@ -31,12 +34,15 @@ export default function Login() {
                 })
             });
 
+            // si la respuesta http no es correcta lanzamos un error
             if (respuesta.ok === false) {
                 throw new Error("Usuario o contraseña incorrectos");
             }
 
+            // convertimos la respuesta json en un objeto de javascript
             const datos = await respuesta.json();
 
+            // enviamos la acción de inicio de sesión al reducer y volvemos al catálogo
             if (contexto !== null) {
                 contexto.dispatch({
                     type: "LOGIN_OK",
@@ -49,6 +55,7 @@ export default function Login() {
         } catch (errorConsulta) {
             setError("Error al iniciar sesión");
             console.error(errorConsulta);
+        // desactivamos la carga aunque la petición falle
         } finally {
             setCargando(false);
         }

@@ -6,6 +6,7 @@ export default function TarjetaProducto(props: {
     producto: Producto
 }) {
 
+    // recibimos el producto mediante props para reutilizar la tarjeta en el catálogo
     const producto = props.producto;
 
     return (

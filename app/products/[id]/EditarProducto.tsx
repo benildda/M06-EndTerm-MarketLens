@@ -9,6 +9,7 @@ export default function EditarProducto(props: {
     alGuardar: (producto: Producto) => void;
 }) {
 
+    // accedemos a la autenticación y preparamos los estados del formulario
     const contexto = useContext(AuthContext);
     const [editando, setEditando] = useState(false);
     const [titulo, setTitulo] = useState(props.producto.title);
@@ -18,9 +19,11 @@ export default function EditarProducto(props: {
     const [error, setError] = useState("");
     const [mensaje, setMensaje] = useState("");
 
+    // ocultamos la edición cuando el usuario no está autenticado
     if (contexto?.estado.isAuthenticated !== true) {
         return null;
     }
+    // guardamos los cambios del formulario mediante una petición put
     async function guardarCambios() {
 
 
@@ -31,6 +34,7 @@ export default function EditarProducto(props: {
         try {
             const urlApi = process.env.NEXT_PUBLIC_API_URL + "/products/" + props.producto.id;
 
+            // enviamos los campos modificados y el token de acceso
             const respuesta = await fetch(urlApi, {
                 method: "PUT",
                 headers: {
@@ -48,11 +52,14 @@ export default function EditarProducto(props: {
                 throw new Error("Error al modificar el producto");
             }
 
+            // recuperamos el producto devuelto por la api
             const datos: Producto = await respuesta.json();
 
+            // actualizamos el producto en el catálogo y en el detalle mediante el contexto y la función recibida por props
             contexto?.actualizarProducto(datos);
             props.alGuardar(datos);
 
+            // cerramos el formulario y mostramos la confirmación
             setEditando(false);
             setMensaje("Producto modificado correctamente");
 

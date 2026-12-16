@@ -8,20 +8,24 @@ export default function EliminarProducto(props: {
     id: number
 }) {
 
+    // accedemos al contexto y a la navegación de next.js
     const contexto = useContext(AuthContext);
     const router = useRouter();
 
     const [cargando, setCargando] = useState(false);
     const [error, setError] = useState("");
 
+    // ocultamos la eliminación si no hay una sesión iniciada
     if (contexto?.estado.isAuthenticated !== true) {
         return null;
     }
 
     async function eliminarProducto() {
 
+        // pedimos confirmación antes de realizar la petición
         const confirmacion = window.confirm("¿Quieres eliminar este producto?");
 
+        // cancelamos la operación si el usuario no confirma
         if (confirmacion === false) {
             return;
         }
@@ -32,6 +36,7 @@ export default function EliminarProducto(props: {
         try {
             const urlApi = process.env.NEXT_PUBLIC_API_URL + "/products/" + props.id;
 
+            // solicitamos la eliminación del producto mediante delete y enviamos el token
             const respuesta = await fetch(urlApi, {
                 method: "DELETE",
                 headers: {
@@ -45,6 +50,7 @@ export default function EliminarProducto(props: {
 
             const datos = await respuesta.json();
 
+            // si la api confirma la eliminación guardamos el identificador y regresamos al catálogo
             if (datos.isDeleted === true) {
                 contexto?.eliminarProducto(props.id);
                 router.push("/");
