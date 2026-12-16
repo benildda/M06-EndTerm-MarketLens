@@ -1,5 +1,6 @@
 /* variables generales */
 
+/* centralizamos los colores y la sombra en variables para reutilizarlos en toda la aplicación */
 :root {
     --color-fondo: #f0f4f8;
     --color-panel: #ffffff;
@@ -14,14 +15,17 @@
 
 /* configuracion general */
 
+/* incluimos el relleno y el borde en el cálculo del tamaño de los elementos */
 * {
     box-sizing: border-box;
 }
 
+/* mantenemos el esquema de colores claro del navegador */
 html {
     color-scheme: light;
 }
 
+/* establecemos la tipografía, el fondo y el color de texto generales */
 body {
     margin: 0;
     font-family: Arial, Helvetica, sans-serif;
@@ -29,22 +33,26 @@ body {
     color: var(--color-texto);
 }
 
+/* limitamos el ancho del contenido y lo centramos horizontalmente */
 main {
     max-width: 1440px;
     margin: auto;
     padding: 2rem;
 }
 
+/* aplicamos el color principal a los títulos */
 h1, h2, h3 {
     color: var(--color-principal);
 }
 
+/* aumentamos la separación entre líneas para facilitar la lectura */
 p {
     line-height: 1.5;
 }
 
 /* cabecera */
 
+/* usamos flexbox para distribuir la cabecera y permitir que los elementos salten de línea */
 header {
     display: flex;
     align-items: center;
@@ -55,6 +63,7 @@ header {
     color: white;
 }
 
+/* el margen automático separa el título de los botones de navegación */
 header h2 {
     margin: 0;
     margin-right: auto;
@@ -63,6 +72,7 @@ header h2 {
 
 /* botones */
 
+/* definimos una apariencia común para todos los botones */
 button {
     background-color: var(--color-principal);
     color: white;
@@ -73,15 +83,18 @@ button {
     cursor: pointer;
 }
 
+/* cambiamos el color al pasar el cursor sobre un botón */
 button:hover {
     background-color: var(--color-secundario);
 }
 
+/* distinguimos visualmente los botones deshabilitados durante una operación */
 button:disabled {
     opacity: 0.5;
     cursor: not-allowed;
 }
 
+/* invertimos los colores de los botones para que destaquen sobre el fondo de la cabecera */
 header button {
     background-color: white;
     color: var(--color-principal);
@@ -93,6 +106,7 @@ header button:hover {
 
 /* formularios */
 
+/* unificamos el aspecto de los campos de texto y los selectores */
 input, select {
     background-color: white;
     color: var(--color-texto);
@@ -103,6 +117,7 @@ input, select {
     max-width: 100%;
 }
 
+/* organizamos los campos del formulario en columna con flexbox */
 form {
     display: flex;
     flex-direction: column;
@@ -114,12 +129,14 @@ form {
     box-shadow: var(--sombra);
 }
 
+/* destacamos las etiquetas de los campos */
 label {
     font-weight: bold;
 }
 
 /* filtros del catalogo */
 
+/* distribuimos los filtros en una fila que puede ajustarse al espacio disponible */
 .filtros {
     display: flex;
     flex-wrap: wrap;
@@ -131,12 +148,14 @@ label {
     box-shadow: var(--sombra);
 }
 
+/* limitamos el ancho de los campos numéricos de precio */
 .filtros input[type="number"] {
     width: 110px;
 }
 
 /* cuadricula de productos */
 
+/* utilizamos css grid para mostrar cuatro columnas de igual tamaño */
 .lista-productos {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -145,6 +164,7 @@ label {
 
 /* tarjetas de productos */
 
+/* ordenamos el contenido de cada tarjeta en columna y centramos sus elementos */
 .tarjeta-producto {
     display: flex;
     flex-direction: column;
@@ -158,16 +178,19 @@ label {
     box-shadow: var(--sombra);
 }
 
+/* resaltamos el borde de la tarjeta al pasar el cursor */
 .tarjeta-producto:hover {
     border-color: var(--color-principal);
 }
 
+/* ajustamos las imágenes sin deformarlas ni superar el ancho de la tarjeta */
 .tarjeta-producto img {
     object-fit: contain;
     max-width: 100%;
     height: auto;
 }
 
+/* ajustamos los márgenes de los títulos y párrafos de las tarjetas */
 .tarjeta-producto h3 {
     margin: 0.5rem 0;
 }
@@ -176,6 +199,7 @@ label {
     margin: 0.25rem 0;
 }
 
+/* convertimos el enlace de detalle en un botón visual y lo situamos al final de la tarjeta */
 .tarjeta-producto a {
     display: block;
     margin-top: auto;
@@ -193,12 +217,14 @@ label {
 
 /* diseño responsive */
 
+/* en pantallas de hasta 900 píxeles reducimos la cuadrícula a dos columnas */
 @media (max-width: 900px) {
     .lista-productos {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
+/* en pantallas pequeñas reducimos los espacios y adaptamos los filtros y el catálogo */
 @media (max-width: 600px) {
     main {
         padding: 1rem;
@@ -208,15 +234,18 @@ label {
         padding: 1rem;
     }
 
+    /* colocamos los filtros en columna para facilitar su uso en móviles */
     .filtros {
         flex-direction: column;
         align-items: stretch;
     }
 
+    /* permitimos que los campos de precio ocupen todo el ancho disponible */
     .filtros input[type="number"] {
         width: 100%;
     }
 
+    /* mostramos una sola columna en pantallas de hasta 600 píxeles */
     .lista-productos {
         grid-template-columns: 1fr;
     }
