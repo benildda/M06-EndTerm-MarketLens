@@ -67,7 +67,7 @@ export default function Catalogo(props: { productos: Producto[] }) {
         return productosActualizados.filter((producto) => {
 
             const eliminado = productosEliminados?.includes(producto.id);
-            
+
             const coincideCategoria = producto.category === categoria || categoria === "";
 
             const coincideBusqueda = producto.title.toLowerCase().includes(busqueda.toLowerCase());
@@ -124,6 +124,8 @@ export default function Catalogo(props: { productos: Producto[] }) {
                 value={precioMaximo}
                 onChange={(evento) => setPrecioMaximo(evento.target.value)}
             />
+            {cargando && <p>Cargando productos...</p>}
+            {error !== "" && <p>{error}</p>}
 
 
             <p>Productos disponibles: {productosFiltrados.length}</p>
