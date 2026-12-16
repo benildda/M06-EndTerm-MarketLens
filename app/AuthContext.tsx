@@ -1,5 +1,6 @@
 "use client";
-import { createContext, useContext, useReducer } from "react";
+import { createContext, useReducer, useState } from "react";
+import type { Producto } from "./tipos";
 
 type Usuario = {
     id: number;
@@ -26,6 +27,7 @@ type AccionAuth =
 
 function reducerAuth(estado: EstadoAuth, accion: AccionAuth) {
 
+
     if (accion.type === "LOGIN_OK") {
         return {
             isAuthenticated: true,
@@ -44,6 +46,8 @@ function reducerAuth(estado: EstadoAuth, accion: AccionAuth) {
 type ContextoAuth = {
     estado: EstadoAuth;
     dispatch: React.Dispatch<AccionAuth>;
+    productosModificados: Producto[];
+    actualizarProducto: (producto: Producto) => void;
 };
 
 export const AuthContext = createContext<ContextoAuth | null>(null);
@@ -51,9 +55,28 @@ export const AuthContext = createContext<ContextoAuth | null>(null);
 export function AuthProvider(props: { children: React.ReactNode }) {
 
     const [estado, dispatch] = useReducer(reducerAuth, estadoInicial);
+    const [productosModificados, setProductosModificados] = useState<Producto[]>([]);
+
+
+    function actualizarProducto(producto: Producto) {
+
+        setProductosModificados((productosAnteriores) => {
+            return [
+                ...productosAnteriores.filter(
+                    (elemento) => elemento.id !== producto.id
+                ),
+                producto
+            ];
+        });
+    }
 
     return (
-        <AuthContext.Provider value={{ estado, dispatch }}>
+        <AuthContext.Provider value={{
+            estado,
+            dispatch,
+            productosModificados,
+            actualizarProducto
+        }}>
             {props.children}
         </AuthContext.Provider>
     );

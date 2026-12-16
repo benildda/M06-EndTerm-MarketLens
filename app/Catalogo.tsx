@@ -1,7 +1,8 @@
 "use client";
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useContext } from "react";
 import type { Producto } from "./tipos";
 import Link from "next/link";
+import { AuthContext } from "./AuthContext";
 
 
 export default function Catalogo(props: { productos: Producto[] }) {
@@ -13,6 +14,8 @@ export default function Catalogo(props: { productos: Producto[] }) {
     const [precioMaximo, setPrecioMaximo] = useState("");
     const [cargando, setCargando] = useState(false);
     const [error, setError] = useState("");
+    const contexto = useContext(AuthContext);
+    const productosModificados = contexto?.productosModificados;
 
     useEffect(() => {
 
@@ -46,7 +49,21 @@ export default function Catalogo(props: { productos: Producto[] }) {
     }, [categoria, busqueda, precioMinimo, precioMaximo]);
 
     const productosFiltrados = useMemo(() => {
-        return productos.filter((producto) => {
+
+        const productosActualizados = productos.map((producto) => {
+
+            const productoModificado = productosModificados?.find(
+                (elemento) => elemento.id === producto.id
+            );
+
+            if (productoModificado !== undefined && productoModificado !== null) {
+                return productoModificado;
+            }
+
+            return producto;
+        });
+
+        return productosActualizados.filter((producto) => {
             const coincideCategoria = producto.category === categoria || categoria === "";
 
             const coincideBusqueda = producto.title.toLowerCase().includes(busqueda.toLowerCase());
@@ -57,7 +74,7 @@ export default function Catalogo(props: { productos: Producto[] }) {
 
             return coincideCategoria && coincideBusqueda && coincidePrecioMinimo && coincidePrecioMaximo;
         });
-    }, [productos, categoria, busqueda, precioMinimo, precioMaximo]);
+    }, [productos, categoria, busqueda, precioMinimo, precioMaximo, productosModificados]);
     return (
 
         <section>

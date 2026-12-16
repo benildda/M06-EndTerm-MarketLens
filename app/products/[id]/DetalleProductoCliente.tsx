@@ -1,14 +1,25 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useContext } from "react";
 import type { Producto } from "../../tipos";
 import EditarProducto from "./EditarProducto";
+import { AuthContext } from "../../AuthContext";
 
 export default function DetalleProductoCliente(props: {
     producto: Producto
 }) {
 
-    const [producto, setProducto] = useState(props.producto);
+    const contexto = useContext(AuthContext);
+
+    const productoModificado = contexto?.productosModificados.find(
+        (elemento) => elemento.id === props.producto.id
+    );
+
+    const [producto, setProducto] = useState(
+        productoModificado !== undefined
+            ? productoModificado
+            : props.producto
+    );
 
     return (
         <main>

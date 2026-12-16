@@ -50,6 +50,7 @@ export default function EditarProducto(props: {
 
             const datos: Producto = await respuesta.json();
 
+            contexto?.actualizarProducto(datos);
             props.alGuardar(datos);
 
             setEditando(false);
