@@ -48,6 +48,8 @@ type ContextoAuth = {
     dispatch: React.Dispatch<AccionAuth>;
     productosModificados: Producto[];
     actualizarProducto: (producto: Producto) => void;
+    productosEliminados: number[];
+    eliminarProducto: (id: number) => void;
 };
 
 export const AuthContext = createContext<ContextoAuth | null>(null);
@@ -56,6 +58,7 @@ export function AuthProvider(props: { children: React.ReactNode }) {
 
     const [estado, dispatch] = useReducer(reducerAuth, estadoInicial);
     const [productosModificados, setProductosModificados] = useState<Producto[]>([]);
+    const [productosEliminados, setProductosEliminados] = useState<number[]>([]);
 
 
     function actualizarProducto(producto: Producto) {
@@ -69,13 +72,22 @@ export function AuthProvider(props: { children: React.ReactNode }) {
             ];
         });
     }
+    function eliminarProducto(id: number) {
+
+        setProductosEliminados((productosAnteriores) => {
+            return [...productosAnteriores, id];
+        });
+
+    }
 
     return (
         <AuthContext.Provider value={{
             estado,
             dispatch,
             productosModificados,
-            actualizarProducto
+            actualizarProducto,
+            productosEliminados,
+            eliminarProducto
         }}>
             {props.children}
         </AuthContext.Provider>

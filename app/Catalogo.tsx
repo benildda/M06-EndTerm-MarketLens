@@ -16,6 +16,7 @@ export default function Catalogo(props: { productos: Producto[] }) {
     const [error, setError] = useState("");
     const contexto = useContext(AuthContext);
     const productosModificados = contexto?.productosModificados;
+    const productosEliminados = contexto?.productosEliminados;
 
     useEffect(() => {
 
@@ -64,6 +65,9 @@ export default function Catalogo(props: { productos: Producto[] }) {
         });
 
         return productosActualizados.filter((producto) => {
+
+            const eliminado = productosEliminados?.includes(producto.id);
+            
             const coincideCategoria = producto.category === categoria || categoria === "";
 
             const coincideBusqueda = producto.title.toLowerCase().includes(busqueda.toLowerCase());
@@ -72,9 +76,9 @@ export default function Catalogo(props: { productos: Producto[] }) {
 
             const coincidePrecioMaximo = producto.price <= parseFloat(precioMaximo) || precioMaximo === "";
 
-            return coincideCategoria && coincideBusqueda && coincidePrecioMinimo && coincidePrecioMaximo;
+            return coincideCategoria && coincideBusqueda && coincidePrecioMinimo && coincidePrecioMaximo && eliminado !== true;
         });
-    }, [productos, categoria, busqueda, precioMinimo, precioMaximo, productosModificados]);
+    }, [productos, categoria, busqueda, precioMinimo, precioMaximo, productosModificados, productosEliminados]);
     return (
 
         <section>

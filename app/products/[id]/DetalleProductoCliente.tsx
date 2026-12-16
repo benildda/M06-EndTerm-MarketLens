@@ -4,6 +4,7 @@ import { useState, useContext } from "react";
 import type { Producto } from "../../tipos";
 import EditarProducto from "./EditarProducto";
 import { AuthContext } from "../../AuthContext";
+import EliminarProducto from "./EliminarProducto";
 
 export default function DetalleProductoCliente(props: {
     producto: Producto
@@ -36,6 +37,7 @@ export default function DetalleProductoCliente(props: {
                 producto={producto}
                 alGuardar={setProducto}
             />
+            <EliminarProducto id={producto.id} />
         </main>
     );
 }
