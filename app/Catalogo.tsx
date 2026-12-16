@@ -1,7 +1,6 @@
 "use client";
 import { useState, useMemo, useEffect, useContext } from "react";
 import type { Producto } from "./tipos";
-import Link from "next/link";
 import { AuthContext } from "./AuthContext";
 import TarjetaProducto from "./TarjetaProducto";
 
