@@ -5,6 +5,7 @@ import type { Producto } from "../../tipos";
 import EditarProducto from "./EditarProducto";
 import { AuthContext } from "../../AuthContext";
 import EliminarProducto from "./EliminarProducto";
+import Image from "next/image";
 
 export default function DetalleProductoCliente(props: {
     producto: Producto
@@ -25,7 +26,7 @@ export default function DetalleProductoCliente(props: {
     return (
         <main>
             <h1>Producto: {producto.title}</h1>
-            <img src={producto.thumbnail} alt={producto.title} />
+            <Image src={producto.thumbnail} alt={producto.title} width={300} height={300} />
             <p>Precio: {producto.price}</p>
             <p>Categoría: {producto.category}</p>
             <p>Calificación: {producto.rating}</p>

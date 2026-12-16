@@ -18,9 +18,7 @@ export default async function Home() {
   const datos = await respuesta.json();
 
   const productos: Producto[] = datos.products;
-  console.log(productos.length);
-
-  console.log(productos);
+  
   return (
     <main>
       <h1>MarketLens</h1>
