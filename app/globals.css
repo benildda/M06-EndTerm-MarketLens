@@ -200,7 +200,7 @@ label {
 }
 
 /* convertimos el enlace de detalle en un botón visual y lo situamos al final de la tarjeta */
-.tarjeta-producto a {
+.tarjeta-producto a{
     display: block;
     margin-top: auto;
     padding: 0.75rem 1rem;
@@ -249,4 +249,11 @@ label {
     .lista-productos {
         grid-template-columns: 1fr;
     }
+}
+
+/* estrellas de valoración */
+.estrella {
+    color: #e6a700;
+    font-size: 1.25rem;
+    letter-spacing: 0.1rem;
 }
